@@ -38,8 +38,8 @@ class cISC4DBSegmentOStream : public cIGZOStream
 
 		virtual bool IsOpen(void) = 0;
 
-		virtual int32_t GetRecord(void) = 0;
-		virtual int32_t GetSegment(void) = 0;
+		virtual intptr_t GetRecord(void) = 0;
+		virtual intptr_t GetSegment(void) = 0;
 
 		virtual bool WriteGZSerializable(cIGZSerializable const* pSegment) = 0;
 		virtual bool WriteResKey(cGZPersistResourceKey const& sKey) = 0;

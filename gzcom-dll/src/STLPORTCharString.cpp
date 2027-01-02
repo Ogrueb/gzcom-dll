@@ -22,6 +22,7 @@
 #include "STLPORTCharString.h"
 #include "cIGZAllocatorService.h"
 #include "GZServPtrs.h"
+#include "SC4LayoutAssert.h"
 #include <stdexcept>
 
 namespace
@@ -302,4 +303,4 @@ void STLPORT::CharString::construct_empty_string()
 	}
 }
 
-static_assert(sizeof(STLPORT::CharString) == 0xc);
+SC4_ASSERT_LAYOUT(sizeof(STLPORT::CharString), 0xc, 0x18);

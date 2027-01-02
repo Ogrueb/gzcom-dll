@@ -21,6 +21,7 @@
 
 #pragma once
 #include "cIGZUnknown.h"
+#include "SC4LayoutAssert.h"
 
 class cIGZBuffer;
 class cIGZDrawContext;
@@ -108,7 +109,7 @@ public:
 		uint32_t borderColor;
 	};
 
-	static_assert(sizeof(CellFormat) == 0x24);
+	SC4_ASSERT_LAYOUT(sizeof(CellFormat), 0x24, 0x28);
 
 	struct CellFormatExtra
 	{
@@ -117,7 +118,7 @@ public:
 		uint16_t cachedWidthOrHeight;
 	};
 
-	static_assert(sizeof(CellFormatExtra) == 0x28);
+	SC4_ASSERT_LAYOUT(sizeof(CellFormatExtra), 0x28, 0x30);
 
 	struct CellData
 	{
@@ -145,7 +146,7 @@ public:
 		uint32_t windowFlags;
 	};
 
-	static_assert(sizeof(CellData) == 0x1c);
+	SC4_ASSERT_LAYOUT(sizeof(CellData), 0x1c, 0x30);
 
 	struct CursorHitTestResult
 	{
@@ -185,7 +186,7 @@ public:
 		bool gridEnabled;
 	};
 
-	static_assert(sizeof(OwnerDrawInfo) == 0x2c);
+	SC4_ASSERT_LAYOUT(sizeof(OwnerDrawInfo), 0x2c, 0x50);
 
 	enum class SortOrder : int32_t
 	{

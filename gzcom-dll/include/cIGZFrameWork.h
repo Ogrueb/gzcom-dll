@@ -194,8 +194,8 @@ class cIGZFrameWork : public cIGZUnknown
 		virtual FrameworkState GetState(void) = 0;
 
 		virtual void* GetDebugStream(void) = 0;
-		virtual int32_t DefaultDebugStream(void) = 0;
-		virtual int32_t DebugStream(void) = 0;
+		virtual intptr_t DefaultDebugStream(void) = 0;
+		virtual intptr_t DebugStream(void) = 0;
 		virtual bool SetDebugStream(void* pIGZDebugStream) = 0;
 		virtual bool SetDebugLevel(int32_t nLevel) = 0;
 		virtual int32_t GetDebugLevel(void) = 0;

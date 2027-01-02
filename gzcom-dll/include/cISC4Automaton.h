@@ -143,7 +143,7 @@ public:
 
 	virtual bool HandleCollision(cISC4Automaton* param_1, cS3DVector3 const& param_2) = 0;
 	virtual void GetCollidePosition(cS3DVector3& param_1) = 0;
-	virtual uint32_t GetAutomataGroup() = 0;
+	virtual uintptr_t GetAutomataGroup() = 0;
 
 	virtual void RegisterInGameDataRegistry() = 0;
 	virtual void UnregisterInGameDataRegistry() = 0;

@@ -333,7 +333,7 @@ class cIGZWin : public cIGZUnknown
 		virtual bool GZOnCommand(uint32_t command, uint32_t data) = 0;
 
 		virtual bool SendMsg(cIGZWin* pWin, cGZMessage const& msg) = 0;
-		virtual bool SendMsg(cIGZWin* pWin, uint32_t msgType, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
+		virtual bool SendMsg(cIGZWin* pWin, uint32_t msgType, uintptr_t data1, uintptr_t data2, uintptr_t data3) = 0;
 		virtual bool PostMsg(cIGZWin* pWin, cGZMessage const& msg) = 0;
-		virtual bool PostMsg(cIGZWin* pWin, uint32_t msgType, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
+		virtual bool PostMsg(cIGZWin* pWin, uint32_t msgType, uintptr_t data1, uintptr_t data2, uintptr_t data3) = 0;
 };

@@ -20,6 +20,7 @@
  */
 
 #pragma once
+#include "SC4LayoutAssert.h"
 #include "SC4Vector.h"
 
 class cSC4TripData
@@ -56,9 +57,9 @@ public:
 	uint8_t unknown9;				// 0x2b
 };
 
-static_assert(sizeof(cSC4TripData) == 0x2c);
-static_assert(offsetof(cSC4TripData, commuterCount) == 0x18);
-static_assert(offsetof(cSC4TripData, flags1) == 0x1e);
-static_assert(offsetof(cSC4TripData, destinationTileX) == 0x20);
-static_assert(offsetof(cSC4TripData, tripLength) == 0x24);
-static_assert(offsetof(cSC4TripData, unknown6) == 0x28);
+SC4_ASSERT_LAYOUT(sizeof(cSC4TripData), 0x2c, 0x48);
+SC4_ASSERT_LAYOUT(offsetof(cSC4TripData, commuterCount), 0x18, 0x30);
+SC4_ASSERT_LAYOUT(offsetof(cSC4TripData, flags1), 0x1e, 0x36);
+SC4_ASSERT_LAYOUT(offsetof(cSC4TripData, destinationTileX), 0x20, 0x38);
+SC4_ASSERT_LAYOUT(offsetof(cSC4TripData, tripLength), 0x24, 0x3c);
+SC4_ASSERT_LAYOUT(offsetof(cSC4TripData, unknown6), 0x28, 0x40);

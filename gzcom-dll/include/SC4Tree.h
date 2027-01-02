@@ -22,6 +22,7 @@
 #pragma once
 #include "cIGZAllocatorService.h"
 #include "GZServPtrs.h"
+#include "SC4LayoutAssert.h"
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
@@ -47,7 +48,11 @@
 // the game can insert into, ordered iteration, lookup, clear and destruction.
 // There is no insert, so there is no rebalancing.
 
+#ifdef _WIN64
+#pragma pack(push, 8)
+#else
 #pragma pack(push, 4)
+#endif
 
 struct SC4TreeNodeBase
 {
@@ -122,11 +127,11 @@ struct SC4TreeNodeBase
 	}
 };
 
-static_assert(sizeof(SC4TreeNodeBase) == 0x10);
+SC4_ASSERT_LAYOUT(sizeof(SC4TreeNodeBase), 0x10, 0x20);
 static_assert(offsetof(SC4TreeNodeBase, color) == 0x00);
-static_assert(offsetof(SC4TreeNodeBase, parent) == 0x04);
-static_assert(offsetof(SC4TreeNodeBase, left) == 0x08);
-static_assert(offsetof(SC4TreeNodeBase, right) == 0x0C);
+SC4_ASSERT_LAYOUT(offsetof(SC4TreeNodeBase, parent), 0x04, 0x08);
+SC4_ASSERT_LAYOUT(offsetof(SC4TreeNodeBase, left), 0x08, 0x10);
+SC4_ASSERT_LAYOUT(offsetof(SC4TreeNodeBase, right), 0x0C, 0x18);
 
 template<typename Value>
 struct SC4TreeNode
@@ -404,7 +409,7 @@ private:
 	}
 
 	SC4TreeNodeBase* mpHeader;  // +0x00
-	uint32_t mSize;             // +0x04
+	size_t mSize;               // +0x04
 	uint32_t mCompare;          // +0x08, the empty std::less and its padding
 };
 
@@ -418,11 +423,11 @@ using SC4Map = SC4Tree<std::pair<const Key, T>, SC4TreeSelect1st, Allocator>;
 // uint32_t and 0x18 for a std::map of uint32_t to a 4-byte value.
 using SC4TreeSetNodeU32 = SC4TreeNode<const uint32_t>;
 using SC4TreeMapNodeU32 = SC4TreeNode<std::pair<const uint32_t, int32_t>>;
-static_assert(sizeof(SC4Set<uint32_t>) == 0x0C);
-static_assert(sizeof(SC4Map<uint32_t, int32_t>) == 0x0C);
-static_assert(sizeof(SC4TreeSetNodeU32) == 0x14);
-static_assert(sizeof(SC4TreeMapNodeU32) == 0x18);
-static_assert(offsetof(SC4TreeSetNodeU32, value) == 0x10);
-static_assert(offsetof(SC4TreeMapNodeU32, value) == 0x10);
+SC4_ASSERT_LAYOUT(sizeof(SC4Set<uint32_t>), 0x0C, 0x18);
+SC4_ASSERT_LAYOUT(sizeof(SC4Map<uint32_t, int32_t>), 0x0C, 0x18);
+SC4_ASSERT_LAYOUT(sizeof(SC4TreeSetNodeU32), 0x14, 0x28);
+SC4_ASSERT_LAYOUT(sizeof(SC4TreeMapNodeU32), 0x18, 0x28);
+SC4_ASSERT_LAYOUT(offsetof(SC4TreeSetNodeU32, value), 0x10, 0x20);
+SC4_ASSERT_LAYOUT(offsetof(SC4TreeMapNodeU32, value), 0x10, 0x20);
 
 #pragma pack(pop)

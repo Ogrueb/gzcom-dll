@@ -20,7 +20,9 @@
  */
 
 #pragma once
+#include <cstddef>
 #include <stdint.h>
+#include "SC4LayoutAssert.h"
 
 /**
  * @brief A primitive type of event message
@@ -49,7 +51,11 @@ class cGZMessage
 		}
 
 		uint32_t dwMessageType;
-		uint32_t dwData1;
-		uint32_t dwData2;
-		uint32_t dwData3;
+		uintptr_t dwData1;
+		uintptr_t dwData2;
+		uintptr_t dwData3;
 };
+
+SC4_ASSERT_LAYOUT(sizeof(cGZMessage), 0x10, 0x20);
+SC4_ASSERT_LAYOUT(offsetof(cGZMessage, dwData1), 0x4, 0x8);
+SC4_ASSERT_LAYOUT(offsetof(cGZMessage, dwData3), 0xc, 0x18);

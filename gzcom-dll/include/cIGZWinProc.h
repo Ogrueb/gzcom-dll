@@ -47,5 +47,5 @@ public:
 	 * @param data3 The third message data field.
 	 * @return True if the message was handled; otherwise, false.
 	 */
-	virtual bool DoWinMsg(cIGZWin* pWin, uint32_t dwMessageID, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
+	virtual bool DoWinMsg(cIGZWin* pWin, uint32_t dwMessageID, uintptr_t data1, uintptr_t data2, uintptr_t data3) = 0;
 };

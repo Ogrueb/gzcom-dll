@@ -56,5 +56,5 @@ class cIGZIStream : public cIGZUnknown
 		 */
 		virtual int32_t GetError(void) = 0;
 		virtual int32_t SetUserData(cIGZVariant* pData) = 0;
-		virtual int32_t GetUserData(void) = 0;
+		virtual intptr_t GetUserData(void) = 0;
 };

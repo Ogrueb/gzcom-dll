@@ -45,15 +45,15 @@ class cIGZWinMgr : public cIGZUnknown
 		virtual bool AppendToPlotStrategy(cIGZWin* pWin) = 0;
 		virtual bool ExecutePlotStrategy(void) = 0;
 
-		virtual bool GZWinMsgPost(uint32_t, uint32_t, uint32_t) = 0;
+		virtual bool GZWinMsgPost(uint32_t, uintptr_t, uint32_t) = 0;
 		virtual bool GZWinMsgPost_Mouse(uint32_t, int32_t, int32_t, uint32_t) = 0;
 		virtual bool GZWinMsgPost_Keyboard(uint32_t, uint32_t, uint32_t) = 0;
 
 		virtual bool SendMessageToTarget(cIGZWin* pWin, cGZMessage& sMessage) = 0;
-		virtual bool SendMessageToTarget(cIGZWin* pWin, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
+		virtual bool SendMessageToTarget(cIGZWin* pWin, uint32_t, uintptr_t, uintptr_t, uintptr_t) = 0;
 
 		virtual bool PostMessageToTarget(cIGZWin* pWin, cGZMessage const& sMessage) = 0;
-		virtual bool PostMessageToTarget(cIGZWin* pWin, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
+		virtual bool PostMessageToTarget(cIGZWin* pWin, uint32_t, uintptr_t, uintptr_t, uintptr_t) = 0;
 
 		virtual bool ProcessPostedMessages(void) = 0;
 		virtual bool ProcessMouseMessage(cGZMessage& sMessage) = 0;

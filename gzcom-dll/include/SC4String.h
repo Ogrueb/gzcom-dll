@@ -21,6 +21,7 @@
 
 #pragma once
 #include "cIGZString.h"
+#include "SC4LayoutAssert.h"
 #include "STLPORTCharString.h"
 
 /**
@@ -93,4 +94,4 @@ private:
 	uint32_t mnRefCount;
 };
 
-static_assert(sizeof(SC4String) == 0x14);
+SC4_ASSERT_LAYOUT(sizeof(SC4String), 0x14, 0x28);

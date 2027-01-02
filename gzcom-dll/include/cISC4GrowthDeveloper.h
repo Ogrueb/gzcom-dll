@@ -35,8 +35,8 @@ public:
 	class GrowthItem
 	{
 	public:
-		intptr_t unknown1;
-		intptr_t unknown2;
+		int32_t unknown1;
+		int32_t unknown2;
 		uint8_t unknown3;
 		uint8_t unknown4;
 		uint8_t unknown5;

@@ -21,6 +21,7 @@
 
 #include "cIGZBuffer.h"
 #include "cRZAutoRefCount.h"
+#include "SC4LayoutAssert.h"
 
 class cIGZPersistDBSegment;
 
@@ -32,7 +33,7 @@ public:
     cIGZPersistDBSegment* obliteratedCityDBSegment;
 };
 
-static_assert(sizeof(SC4NewCitySpecification) == 0x208);
+SC4_ASSERT_LAYOUT(sizeof(SC4NewCitySpecification), 0x208, 0x210);
 static_assert(offsetof(SC4NewCitySpecification, terrainImageBuffer) == 0x200);
-static_assert(offsetof(SC4NewCitySpecification, obliteratedCityDBSegment) == 0x204);
+SC4_ASSERT_LAYOUT(offsetof(SC4NewCitySpecification, obliteratedCityDBSegment), 0x204, 0x208);
 

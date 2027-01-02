@@ -217,7 +217,7 @@ class cISC4View3DWin : public cIGZUnknown
 		virtual int32_t AssertGlobalEffectTrigger(uint32_t) = 0;
 		virtual int32_t RetractGlobalEffectTrigger(uint32_t) = 0;
 
-		virtual int32_t GetCoverageHelper(void) = 0;
+		virtual intptr_t GetCoverageHelper(void) = 0;
 		virtual bool SetCursorTextPosition3D(cS3DVector3 const&) = 0;
 
 		virtual uint32_t GetLastSelectedBuilding(void) = 0;

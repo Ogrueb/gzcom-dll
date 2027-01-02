@@ -132,8 +132,8 @@ public:
 	virtual uint32_t GetModelButtonBitmapID(bool pedestrian) = 0;
 	virtual void GetNextBalloonAdvice() = 0;
 	virtual void GetNextBalloonEventAdvice() = 0;
-	virtual uint32_t GetCurrentBalloonAdvice() const = 0;
-	virtual uint32_t GetCurrentBalloonEventAdvice() const = 0;
+	virtual uintptr_t GetCurrentBalloonAdvice() const = 0;
+	virtual uintptr_t GetCurrentBalloonEventAdvice() const = 0;
 
 	virtual bool CanUDriveIt() = 0;
 	virtual bool EnterUDriveIt() = 0;

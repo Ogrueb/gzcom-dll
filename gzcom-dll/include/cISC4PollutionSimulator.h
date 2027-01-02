@@ -72,7 +72,7 @@ class cISC4PollutionSimulator : public cIGZUnknown
 		virtual bool SetGarbageCapacity(int32_t nCapacity) = 0;
 		virtual int32_t GetMonthlyIncineratorCapacity(void) = 0;
 		virtual int32_t GetMonthlyWasteToEnergyCapacity(void) = 0;
-		virtual int32_t GetRecyclingCenterEffect(void) = 0;
+		virtual intptr_t GetRecyclingCenterEffect(void) = 0;
 
 		virtual int32_t GetGarbageAbductedPrevMonth(void) = 0;
 		virtual int32_t GetGarbageProducedLastMonth(void) = 0;

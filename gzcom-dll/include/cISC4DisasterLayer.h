@@ -49,5 +49,5 @@ class cISC4DisasterLayer : public cIGZUnknown
 		virtual int32_t GetDisasterLocationCount(void) = 0;
 
 		virtual bool GetDisasterLocationByIndex(int32_t nIndex, cISC4DisasterInstance** ppDisaster, int& nX, int& nY) = 0;
-		virtual int32_t GetDisasterCost(void) = 0;
+		virtual intptr_t GetDisasterCost(void) = 0;
 };

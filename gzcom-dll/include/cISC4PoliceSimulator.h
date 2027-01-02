@@ -43,7 +43,7 @@ class cISC4PoliceSimulator : public cIGZUnknown
 		virtual bool GetStationFunding(cISC4Occupant* pStation, int32_t& nFunding, SC4Percentage& sFundingPercent) = 0;
 		virtual bool SetStationFunding(cISC4Occupant* pStation, SC4Percentage const& sFundingPercentage) = 0;
 
-		virtual uint32_t GetJailDepartmentBudget(void) = 0;
+		virtual uintptr_t GetJailDepartmentBudget(void) = 0;
 
 		virtual bool IsOnStrike(void) = 0;
 		virtual SC4Percentage GetChanceOfStrike(void) = 0;

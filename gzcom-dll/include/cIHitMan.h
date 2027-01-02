@@ -51,7 +51,7 @@ public:
 	virtual bool RegisterTrackDataBlock(cIHitTrackDataBlock* pBlock) = 0;
 	virtual bool RemoveTrackDataBlock(cIHitTrackDataBlock* pBlock) = 0;
 	virtual bool GetTrackDataBlockAndOffset(uint32_t id, cIHitTrackDataBlock** ppBlock, uint32_t& offsetOut) = 0;
-	virtual int32_t TrackDataEntryPoint(uint32_t id) const = 0;
+	virtual intptr_t TrackDataEntryPoint(uint32_t id) const = 0;
 
 	// Creates a new track player and queries it for riid.
 	virtual bool CreateTrackPlayer(uint32_t riid, void** ppvObj) = 0;
@@ -83,7 +83,7 @@ public:
 	virtual bool RegisterSourceDataRequestHandler(cIHitAppDataRequestHandler* pHandler) = 0;
 	virtual cIHitAppDataRequestHandler* GetSourceDataRequestHandler() = 0;
 
-	virtual int32_t ControlGroup(int32_t type) = 0;
+	virtual intptr_t ControlGroup(int32_t type) = 0;
 	virtual bool AddToControlGroup(int32_t type, int32_t group) = 0;
 
 	virtual void SetSequenceGroupSnd(uint32_t group, cIGZSnd* pSnd) = 0;

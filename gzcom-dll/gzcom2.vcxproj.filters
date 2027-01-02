@@ -960,6 +960,9 @@
     <ClInclude Include="include\SC4HashSet.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="include\SC4LayoutAssert.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="include\cISC4LightingManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>

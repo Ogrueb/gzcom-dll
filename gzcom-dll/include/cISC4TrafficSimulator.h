@@ -112,7 +112,7 @@ public:
 	virtual bool SetMaxTripCapacity(cISCPropertyHolder* unknown1, uint32_t unknown2, uint32_t unknown3) = 0;
 	virtual uint32_t GetMaxTripCapacity(cISCPropertyHolder* unknown1, uint32_t unknown2) = 0;
 	virtual uint32_t GetTrafficArrived(cISCPropertyHolder* unknown1, uint32_t unknown2) = 0;
-	virtual uint32_t GetDesiredLotInsertionPoint() = 0;
+	virtual uintptr_t GetDesiredLotInsertionPoint() = 0;
 	virtual uint32_t GetCapacity(uint32_t networkType, int unknown2, int unknown3) = 0;
 
 	virtual float GetTravelTimeRatio(long unknown1, long unknown2, TravelType travelType) = 0;
@@ -122,7 +122,7 @@ public:
 	virtual float GetFreightScalingFactor() = 0;
 	virtual void GetTransitSwitches(SC4List<cISC4Occupant*>& list) = 0;
 
-	virtual int32_t GetFerryRouteBetweenTiles(long unknown1, long unknown2, long unknown3, long unknown4) = 0;
+	virtual intptr_t GetFerryRouteBetweenTiles(long unknown1, long unknown2, long unknown3, long unknown4) = 0;
 	virtual bool GetAllFerryRoutes(SC4List<SC4Vector<uint8_t>>& unknown1) = 0;
 	virtual bool GetFerryRoutesInUse(SC4List<FerryRouteInfo>& unknown1) = 0;
 	virtual uint32_t GetFerryTerminalCount(uint32_t ferryType) = 0;

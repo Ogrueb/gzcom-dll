@@ -22,6 +22,7 @@
 #pragma once
 #include "cISCResExemplar.h"
 #include "cRZAutoRefCount.h"
+#include "SC4LayoutAssert.h"
 #include "SC4Vector.h"
 #include <cstddef>
 
@@ -93,8 +94,8 @@ static_assert(offsetof(cSC4StaticFloraData, type) == 0x0);
 static_assert(offsetof(cSC4StaticFloraData, seedType) == 0x8);
 static_assert(offsetof(cSC4StaticFloraData, parameters) == 0x10);
 static_assert(offsetof(cSC4StaticFloraData, floraPreferences) == 0x50);
-static_assert(offsetof(cSC4StaticFloraData, families) == 0x154);
-static_assert(offsetof(cSC4StaticFloraData, plopCost) == 0x160);
-static_assert(offsetof(cSC4StaticFloraData, flags) == 0x16c);
-static_assert(offsetof(cSC4StaticFloraData, refCount) == 0x170);
-static_assert(sizeof(cSC4StaticFloraData) == 0x178);
+SC4_ASSERT_LAYOUT(offsetof(cSC4StaticFloraData, families), 0x154, 0x158);
+SC4_ASSERT_LAYOUT(offsetof(cSC4StaticFloraData, plopCost), 0x160, 0x170);
+SC4_ASSERT_LAYOUT(offsetof(cSC4StaticFloraData, flags), 0x16c, 0x180);
+SC4_ASSERT_LAYOUT(offsetof(cSC4StaticFloraData, refCount), 0x170, 0x184);
+SC4_ASSERT_LAYOUT(sizeof(cSC4StaticFloraData), 0x178, 0x188);

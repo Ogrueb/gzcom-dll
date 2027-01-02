@@ -20,6 +20,7 @@
  */
 
 #pragma once
+#include "SC4LayoutAssert.h"
 #include <cstdint>
 
 class cRZCellMap
@@ -46,4 +47,4 @@ private:
 	uint32_t** data;
 };
 
-static_assert(sizeof(cRZCellMap) == 0x14);
+SC4_ASSERT_LAYOUT(sizeof(cRZCellMap), 0x14, 0x20);

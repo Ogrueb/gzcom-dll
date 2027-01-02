@@ -32,7 +32,7 @@ class cIGZRadio : public cIGZUnknown
 		virtual bool Shutdown(void) = 0;
 		virtual bool OnIdle(void) = 0;
 
-		virtual int32_t GetRadioSound(void) = 0;
+		virtual intptr_t GetRadioSound(void) = 0;
 
 		virtual bool PlaySong(cIGZString const& sSongName) = 0;
 		virtual bool PlayNextSong(bool bUnknown) = 0;

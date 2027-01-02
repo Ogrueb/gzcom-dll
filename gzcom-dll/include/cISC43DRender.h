@@ -114,7 +114,7 @@ class cISC43DRender : public cIGZUnknown
 		virtual bool DrawTexturedViewportRectangle(cRZRect const&, uint32_t, float, bool, bool) = 0;
 
 		virtual bool EnableBackgroundPicture(bool bEnable) = 0;
-		virtual uint32_t GetBackgroundPicture(bool* bEnabled) = 0;
+		virtual uintptr_t GetBackgroundPicture(bool* bEnabled) = 0;
 		// Game slots: 53 SetBackgroundPicture(uint32_t, int32_t, int32_t, bool), 54 SetBackgroundPicture(cIGZBuffer*, bool).
 		virtual bool SetBackgroundPicture(cIGZBuffer*, bool) = 0;
 		virtual bool SetBackgroundPicture(uint32_t, int32_t, int32_t, bool) = 0;

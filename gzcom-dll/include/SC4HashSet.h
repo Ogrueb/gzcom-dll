@@ -24,16 +24,21 @@
 #include <cstdint>
 #include "cIGZAllocatorService.h"
 #include "GZServPtrs.h"
+#include "SC4LayoutAssert.h"
 #include <type_traits>
 
+#ifdef _WIN64
+#pragma pack(push, 8)
+#else
 #pragma pack(push, 4)
+#endif
 template<typename K>
 struct SC4HashNode {
     SC4HashNode* next;
     K key;
 };
-static_assert(sizeof(SC4HashNode<uint32_t>) == 8);
-static_assert(sizeof(SC4HashNode<void*>) == 8);
+SC4_ASSERT_LAYOUT(sizeof(SC4HashNode<uint32_t>), 8, 16);
+SC4_ASSERT_LAYOUT(sizeof(SC4HashNode<void*>), 8, 16);
 
 // Frees through the game's allocator service.
 struct SC4HashSetGameAllocator
@@ -60,7 +65,7 @@ class SC4HashSetImpl {
     SC4HashNode<Key>** mpStart;    // +0x04
     SC4HashNode<Key>** mpEnd;      // +0x08
     void* reserved;                // +0x0C (capacity)
-    uint32_t mSize;                // +0x10 (element count)
+    size_t mSize;                  // +0x10 (element count)
 
     template <typename T>
     struct IsIGZUnknownPointer
@@ -202,6 +207,6 @@ template<typename Key>
 class SC4HashSet : public SC4HashSetImpl<Key, SC4HashSetGameAllocator> {
 };
 
-static_assert(sizeof(SC4HashSet<uint32_t>) == 0x14);
+SC4_ASSERT_LAYOUT(sizeof(SC4HashSet<uint32_t>), 0x14, 0x28);
 
 #pragma pack(pop)

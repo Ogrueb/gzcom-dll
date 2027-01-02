@@ -87,9 +87,9 @@ class cISC4ResidentialSimulator : public cIGZUnknown
 		virtual float GetCellEQByWealth(uint32_t dwCellX, uint32_t dwCellZ, cISC4BuildingOccupant::WealthType eWealthType) = 0;
 		virtual float GetCellHQByWealth(uint32_t dwCellX, uint32_t dwCellZ, cISC4BuildingOccupant::WealthType eWealthType) = 0;
 
-		virtual int32_t GetSchoolAverageGradeMap(void) = 0;
-		virtual int32_t GetHospitalAverageGradeMap(void) = 0;
-		virtual int32_t GetAverageAgeMap(void) = 0;
+		virtual intptr_t GetSchoolAverageGradeMap(void) = 0;
+		virtual intptr_t GetHospitalAverageGradeMap(void) = 0;
+		virtual intptr_t GetAverageAgeMap(void) = 0;
 
 		virtual int32_t GetAverageNewAgeByWealth(cISC4BuildingOccupant::WealthType eWealthType) = 0;
 		virtual bool GetEQMinAndMaxCellCoords(uint32_t& dwMinCellX, uint32_t& dwMinCellZ, uint32_t& dwMaxCellX, uint32_t& dwMaxCellZ, float& fMin, float& fMax) = 0;

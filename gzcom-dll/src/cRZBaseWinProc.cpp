@@ -48,7 +48,7 @@ uint32_t cRZBaseWinProc::Release()
     return cRZUnknown::Release();
 }
 
-bool cRZBaseWinProc::DoWinMsg(cIGZWin* pWin, uint32_t dwMessageID, uint32_t data1, uint32_t data2, uint32_t data3)
+bool cRZBaseWinProc::DoWinMsg(cIGZWin* pWin, uint32_t dwMessageID, uintptr_t data1, uintptr_t data2, uintptr_t data3)
 {
     return false;
 }

@@ -20,6 +20,7 @@
  */
 
 #pragma once
+#include "SC4LayoutAssert.h"
 #include "SC4List.h"
 #include "SC4String.h"
 #include "SC4Vector.h"
@@ -88,27 +89,27 @@ struct tBehaviorTemplate
 	float randomWalkDeceleration;  // +0x78 "deceleration", defaults to 0.5
 };
 
-static_assert(sizeof(tBehaviorTemplate) == 0x7c);
+SC4_ASSERT_LAYOUT(sizeof(tBehaviorTemplate), 0x7c, 0x98);
 static_assert(offsetof(tBehaviorTemplate, state) == 0x00);
 static_assert(offsetof(tBehaviorTemplate, radius) == 0x04);
 static_assert(offsetof(tBehaviorTemplate, percentage) == 0x08);
 static_assert(offsetof(tBehaviorTemplate, priority) == 0x0c);
 static_assert(offsetof(tBehaviorTemplate, anims) == 0x10);
-static_assert(offsetof(tBehaviorTemplate, sfx) == 0x1c);
-static_assert(offsetof(tBehaviorTemplate, timeout) == 0x28);
-static_assert(offsetof(tBehaviorTemplate, isFinal) == 0x2c);
-static_assert(offsetof(tBehaviorTemplate, kphMultiply) == 0x30);
-static_assert(offsetof(tBehaviorTemplate, kph) == 0x38);
-static_assert(offsetof(tBehaviorTemplate, acceleration) == 0x40);
-static_assert(offsetof(tBehaviorTemplate, ignorePaths) == 0x44);
-static_assert(offsetof(tBehaviorTemplate, avoidRoads) == 0x49);
-static_assert(offsetof(tBehaviorTemplate, pathOffset) == 0x4c);
-static_assert(offsetof(tBehaviorTemplate, randomWalkDelay) == 0x50);
-static_assert(offsetof(tBehaviorTemplate, randomWalkTurn) == 0x58);
-static_assert(offsetof(tBehaviorTemplate, randomWalkStrength) == 0x60);
-static_assert(offsetof(tBehaviorTemplate, randomWalkIdleDelay) == 0x68);
-static_assert(offsetof(tBehaviorTemplate, randomWalkIdleTime) == 0x70);
-static_assert(offsetof(tBehaviorTemplate, randomWalkDeceleration) == 0x78);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, sfx), 0x1c, 0x28);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, timeout), 0x28, 0x40);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, isFinal), 0x2c, 0x44);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, kphMultiply), 0x30, 0x48);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, kph), 0x38, 0x50);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, acceleration), 0x40, 0x58);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, ignorePaths), 0x44, 0x5c);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, avoidRoads), 0x49, 0x61);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, pathOffset), 0x4c, 0x64);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, randomWalkDelay), 0x50, 0x68);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, randomWalkTurn), 0x58, 0x70);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, randomWalkStrength), 0x60, 0x78);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, randomWalkIdleDelay), 0x68, 0x80);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, randomWalkIdleTime), 0x70, 0x88);
+SC4_ASSERT_LAYOUT(offsetof(tBehaviorTemplate, randomWalkDeceleration), 0x78, 0x90);
 
 // The shared part of an automata generator or attractor template.
 // The game allocates a bigger derived object (generator or attractor data follows
@@ -139,7 +140,7 @@ struct tControllerTemplate
 	uint32_t controllerType;                // +0x18 0x4a1628c5 for generators, 0x6a1628ba for attractors
 	uint32_t controllerClassID;             // +0x1c GZCOM class ID used to create the controller, same value as the type
 	float radius;                           // +0x20 "radius"
-	uint8_t timeOfDayCurve[0x10];           // +0x24 "time_of_day", an opaque cSC4ResponseCurve (point vector plus one dword)
+	alignas(void*) uint8_t timeOfDayCurve[4 * sizeof(void*)]; // +0x24 "time_of_day", an opaque cSC4ResponseCurve (point vector plus one dword)
 	uint32_t calendarMask;                  // +0x34 "calendar", one bit per listed value, 0xFFFFFFFF when absent
 	SC4Vector<tBehaviorTemplate> behaviors; // +0x38 "behavior", sorted by radius and then priority
 	SC4List<uint32_t> effectTriggers;       // +0x44 "effect_trigger"
@@ -153,20 +154,20 @@ struct tControllerTemplate
 	SC4Vector<uint32_t> ignoreStates;       // +0x6c "ignore_states"
 };
 
-static_assert(sizeof(tControllerTemplate) == 0x78);
-static_assert(offsetof(tControllerTemplate, name) == 0x04);
-static_assert(offsetof(tControllerTemplate, controllerType) == 0x18);
-static_assert(offsetof(tControllerTemplate, controllerClassID) == 0x1c);
-static_assert(offsetof(tControllerTemplate, radius) == 0x20);
-static_assert(offsetof(tControllerTemplate, timeOfDayCurve) == 0x24);
-static_assert(offsetof(tControllerTemplate, calendarMask) == 0x34);
-static_assert(offsetof(tControllerTemplate, behaviors) == 0x38);
-static_assert(offsetof(tControllerTemplate, effectTriggers) == 0x44);
-static_assert(offsetof(tControllerTemplate, deactivateTriggers) == 0x48);
-static_assert(offsetof(tControllerTemplate, lifetime) == 0x4c);
-static_assert(offsetof(tControllerTemplate, delay) == 0x50);
-static_assert(offsetof(tControllerTemplate, maxCount) == 0x54);
-static_assert(offsetof(tControllerTemplate, lotFlags) == 0x58);
-static_assert(offsetof(tControllerTemplate, exclusiveRadius) == 0x5c);
-static_assert(offsetof(tControllerTemplate, sfx) == 0x60);
-static_assert(offsetof(tControllerTemplate, ignoreStates) == 0x6c);
+SC4_ASSERT_LAYOUT(sizeof(tControllerTemplate), 0x78, 0xd8);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, name), 0x04, 0x08);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, controllerType), 0x18, 0x30);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, controllerClassID), 0x1c, 0x34);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, radius), 0x20, 0x38);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, timeOfDayCurve), 0x24, 0x40);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, calendarMask), 0x34, 0x60);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, behaviors), 0x38, 0x68);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, effectTriggers), 0x44, 0x80);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, deactivateTriggers), 0x48, 0x88);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, lifetime), 0x4c, 0x90);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, delay), 0x50, 0x94);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, maxCount), 0x54, 0x98);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, lotFlags), 0x58, 0x9c);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, exclusiveRadius), 0x5c, 0xa0);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, sfx), 0x60, 0xa8);
+SC4_ASSERT_LAYOUT(offsetof(tControllerTemplate, ignoreStates), 0x6c, 0xc0);

@@ -59,7 +59,7 @@ void ScriptedDialogWinProcBase::EndDialog(uint32_t result)
 		// The DialogEnd message uses the parameter format:  window pointer, result.
 		pWin->GetWindowManager()->GZWinMsgPost(
 			cIGZWin::tWinProcMessageTypes::DialogEnd,
-			reinterpret_cast<uint32_t>(pWin),
+			reinterpret_cast<uintptr_t>(pWin),
 			result);
 	}
 }

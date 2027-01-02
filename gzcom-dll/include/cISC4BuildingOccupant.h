@@ -99,7 +99,13 @@ class cISC4BuildingOccupant : public cIGZUnknown
 			PurposeType           purpose;
 			WealthType            wealth;
 			uint16_t              currentOccupantCapacity;
-			intptr_t              capacitiesSatisfied[4]; // A vector<map<uint32_t, uint16_t>>
+			// A vector<map<uint32_t, uint16_t>> followed by a 32-bit value.
+#ifdef _WIN64
+			intptr_t              capacitiesSatisfied[3];
+			uint32_t              unknown1;
+#else
+			intptr_t              capacitiesSatisfied[4];
+#endif
 			BuildingCategoryFlags buildingCategoryFlags;
 			cS3DVector3           occupantSize;
 			int64_t               plopCost;

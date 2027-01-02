@@ -20,6 +20,7 @@
  */
 
 #pragma once
+#include "SC4LayoutAssert.h"
 #include "SC4Vector.h"
 #include <cstddef>
 #include <cstdint>
@@ -97,7 +98,7 @@ public:
 	[[nodiscard]] DetailLevel detailLevel() const { return static_cast<DetailLevel>(flags & 0x30); }
 };
 
-static_assert(sizeof(cSC4LotConfigurationObject) == 0x34);
+SC4_ASSERT_LAYOUT(sizeof(cSC4LotConfigurationObject), 0x34, 0x40);
 static_assert(offsetof(cSC4LotConfigurationObject, type) == 0x00);
 static_assert(offsetof(cSC4LotConfigurationObject, flags) == 0x01);
 static_assert(offsetof(cSC4LotConfigurationObject, rotation) == 0x02);

@@ -43,5 +43,5 @@ public:
 	// This is an obsolete window procedure method that appears to be a SC3K UI porting leftover.
 	// It will be called if DoWinProcMessage returns false, our implementation follows the pattern
 	// used by SC4's window procedures in treating this override as function that always returns false.
-	bool DoWinMsg(cIGZWin* pWin, uint32_t dwMessageID, uint32_t data1, uint32_t data2, uint32_t data3) override;
+	bool DoWinMsg(cIGZWin* pWin, uint32_t dwMessageID, uintptr_t data1, uintptr_t data2, uintptr_t data3) override;
 };

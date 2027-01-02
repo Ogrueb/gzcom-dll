@@ -20,6 +20,7 @@
  */
 
 #pragma once
+#include "SC4LayoutAssert.h"
 #include <cstdint>
 
 struct EdgeConnection
@@ -51,4 +52,4 @@ public:
 	EdgeConnection* additionalNetworkArray; // 12
 };
 
-static_assert(sizeof(cSC4EdgeConnectionStore) == 16, "sizeof(EdgeConnection) != 16");
+SC4_ASSERT_LAYOUT(sizeof(cSC4EdgeConnectionStore), 16, 24);

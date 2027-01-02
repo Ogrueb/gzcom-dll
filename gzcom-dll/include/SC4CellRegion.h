@@ -21,6 +21,7 @@
 
 #pragma once
 #include "cRZCellMap.h"
+#include "SC4LayoutAssert.h"
 #include "SC4Rect.h"
 #include <utility>
 
@@ -72,4 +73,4 @@ public:
 	cRZCellMap cellMap;
 };
 
-static_assert(sizeof(SC4CellRegion<long>) == 0x24);
+SC4_ASSERT_LAYOUT(sizeof(SC4CellRegion<long>), 0x24, 0x30);

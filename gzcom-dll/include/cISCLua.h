@@ -62,7 +62,7 @@ public:
 	virtual size_t Strlen(int32_t) = 0;
 	virtual lua_CFunction ToCFunction(int32_t) = 0;
 	virtual void* ToUserData(int32_t) = 0;
-	virtual int32_t ToUserTag(int32_t) = 0;
+	virtual intptr_t ToUserTag(int32_t) = 0;
 	virtual bool ToBoolean(int32_t) = 0;
 
 	virtual void PushNil() = 0;
@@ -120,7 +120,7 @@ public:
 	virtual bool IsUserData(int32_t) = 0;
 	virtual bool IsNil(int32_t) = 0;
 
-	virtual uint32_t ToDataRegistryEntryID(cISC4GameDataRegistry*, int32_t) = 0;
+	virtual uintptr_t ToDataRegistryEntryID(cISC4GameDataRegistry*, int32_t) = 0;
 	virtual cISC4GameDataRegistry::cEntry* ToDataRegistryNode(cISC4GameDataRegistry*, int32_t) = 0;
 	virtual cISC4GameDataRegistry::cEntry* ToDataRegistryValue(cISC4GameDataRegistry*, int32_t) = 0;
 };
